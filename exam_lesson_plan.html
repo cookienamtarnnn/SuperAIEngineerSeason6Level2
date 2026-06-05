@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SuperAI Exam Lesson Plan</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --panel: #ffffff;
+      --ink: #182235;
+      --muted: #64748b;
+      --line: #d8e1ec;
+      --accent: #0f766e;
+      --accent-2: #1d4ed8;
+      --soft: #eef7f6;
+      --warn: #fff7ed;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.58;
+    }
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+    }
+    .wrap { width: min(1180px, calc(100vw - 32px)); margin: 0 auto; }
+    .hero {
+      padding: 26px 0 22px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 20px;
+      align-items: center;
+    }
+    h1 { margin: 0; font-size: 30px; line-height: 1.15; letter-spacing: 0; }
+    .subtitle { margin: 8px 0 0; color: var(--muted); max-width: 760px; }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+    a.button, button {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      text-decoration: none;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    a.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .stat strong { display: block; font-size: 28px; line-height: 1; }
+    .stat span { color: var(--muted); font-size: 13px; }
+    .source-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .mini-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .mini-card strong { font-size: 22px; margin-right: 8px; }
+    .mini-card span { color: var(--muted); }
+    .layout {
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 18px;
+      padding-bottom: 34px;
+    }
+    aside {
+      position: sticky;
+      top: 14px;
+      align-self: start;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      max-height: calc(100vh - 28px);
+      overflow: auto;
+    }
+    .search {
+      width: 100%;
+      min-height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0 10px;
+      font: inherit;
+      margin-bottom: 10px;
+    }
+    .toc { display: grid; gap: 6px; }
+    .toc a {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+      padding: 9px 10px;
+      border-radius: 7px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .toc a:hover, .toc a.active { background: var(--soft); color: var(--accent); }
+    .toc b { color: var(--muted); font-size: 12px; }
+    .study-order {
+      background: var(--warn);
+      border: 1px solid #fed7aa;
+      border-radius: 8px;
+      padding: 13px;
+      margin-bottom: 16px;
+    }
+    .study-order h2 { margin: 0 0 6px; font-size: 18px; }
+    .module {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .module.hidden { display: none; }
+    .module-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .eyebrow {
+      color: var(--accent);
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+    h2 { margin: 3px 0 0; font-size: 22px; line-height: 1.25; }
+    h3 { margin: 0 0 8px; font-size: 15px; }
+    .count-pill {
+      min-width: 70px;
+      text-align: center;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--accent);
+      font-weight: 800;
+      padding: 7px 10px;
+    }
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .deep-detail {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .module-grid > div, .deep-detail > div, .practice-focus {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 13px;
+      background: #fbfdff;
+    }
+    .deep-detail > div {
+      background: #ffffff;
+    }
+    .detail-wide {
+      grid-column: 1 / -1;
+    }
+    ul { margin: 0; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    p { margin: 0; }
+    .practice-focus { margin-top: 14px; }
+    .practice-list {
+      margin: 12px 0 0;
+      padding-left: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+    .practice-list li {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: start;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #ffffff;
+    }
+    .qno { color: var(--accent-2); font-weight: 800; }
+    .practice-list strong { color: var(--accent); white-space: nowrap; }
+    .muted { color: var(--muted); }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-actions { justify-content: flex-start; }
+      .dashboard, .source-grid, .module-grid, .deep-detail { grid-template-columns: 1fr; }
+      .detail-wide { grid-column: auto; }
+      .layout { grid-template-columns: 1fr; }
+      aside { position: static; max-height: none; }
+      h1 { font-size: 24px; }
+      .practice-list li { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap hero">
+      <div>
+        <h1>SuperAI Exam Study Guide</h1>
+        <p class="subtitle">Lesson plan สำหรับอ่านทบทวนจากชุดข้อสอบไม่ซ้ำ 209 ข้อ พร้อม practice focus ที่โยงกลับไปยัง quiz HTML</p>
+      </div>
+      <div class="hero-actions">
+        <a class="button primary" href="non_duplicate_exam_test.html">Open Quiz</a>
+        <a class="button" href="Non_Duplicate_Exam_Questions.xlsx">Open Excel</a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="dashboard">
+      <div class="stat"><strong>209</strong><span>ข้อสอบทั้งหมด</span></div>
+      <div class="stat"><strong>8</strong><span>บทเรียนหลัก</span></div>
+      <div class="stat"><strong>3</strong><span>แหล่งที่มา</span></div>
+      <div class="stat"><strong>1 → 2 → 3 → 4 → 5 → 6 → 7 → 8</strong><span>ลำดับอ่านแนะนำ</span></div>
+    </div>
+    <div class="source-grid"><div class="mini-card"><strong>112</strong><span>Old Exam</span></div><div class="mini-card"><strong>68</strong><span>Unit 1 Answer Key</span></div><div class="mini-card"><strong>29</strong><span>SuperAI Reviewed</span></div></div>
+    <div class="layout">
+      <aside>
+        <input id="moduleSearch" class="search" type="search" placeholder="Search lesson modules">
+        <nav class="toc"><a href="#ai-business" data-module-link="ai-business"><span>AI in Digital Business, PRD-lite, Governance, Data Quality</span><b>7</b></a><a href="#ds-workflow" data-module-link="ds-workflow"><span>Data Science Workflow, Train/Test/Validation, Evaluation</span><b>89</b></a><a href="#ml" data-module-link="ml"><span>Machine Learning: Regression, Classification, Clustering, Overfitting</span><b>20</b></a><a href="#dl-nlp" data-module-link="dl-nlp"><span>Deep Learning and NLP: BERT, Tokenization, RAG, LLM, Retrieval</span><b>30</b></a><a href="#vision" data-module-link="vision"><span>Computer Vision and Image Processing</span><b>29</b></a><a href="#python-tools" data-module-link="python-tools"><span>Python, Colab, Kaggle, GitHub/Version Control</span><b>17</b></a><a href="#stats" data-module-link="stats"><span>Statistics, Probability, Linear Algebra, Graphical Display</span><b>11</b></a><a href="#data-engineering" data-module-link="data-engineering"><span>Data Engineering, SQL/NoSQL, Big Data, Discretization</span><b>6</b></a></nav>
+      </aside>
+      <div>
+        <div class="study-order">
+          <h2>Recommended study order</h2>
+          <p>เริ่มจากภาพรวม AI/Data Science workflow แล้วต่อด้วย ML, NLP/RAG, Computer Vision, Python tools, Statistics และ Data Engineering ก่อนกลับไปทำ quiz แบบ 1/10/50 ข้อ</p>
+        </div>
+        
+            <section class="module" id="ai-business" data-module="ai-business" data-title="AI in Digital Business, PRD-lite, Governance, Data Quality">
+              <div class="module-head">
+                <div>
+                  <span class="eyebrow">Module 1</span>
+                  <h2>AI in Digital Business, PRD-lite, Governance, Data Quality</h2>
+                </div>
+                <div class="count-pill">7 ข้อ</div>
+              </div>
+              <div class="module-grid">
+                <div>
+                  <h3>Learning objectives</h3>
+                  <ul><li>อธิบายบทบาทของ AI ในธุรกิจดิจิทัลว่าเป็นเครื่องมือปรับปรุง workflow ไม่ใช่แค่ระบบอัตโนมัติ</li><li>แยก stakeholder, impacted users, governance roles และ human-in-the-loop ได้</li><li>ระบุ data quality dimensions และข้อควรระวังด้าน trust, privacy, PDPA ได้</li></ul>
+                </div>
+                <div>
+                  <h3>Key concepts</h3>
+                  <ul><li>AI project ต้องเริ่มจากโจทย์ธุรกิจ, input/output, non-goals และข้อจำกัดที่ชัดเจน</li><li>Appropriate trust สำคัญมาก: ผู้ใช้ต้องเข้าใจทั้งความสามารถและความไม่แน่นอนของระบบ AI</li><li>Data quality ที่มักพังในโปรเจกต์ AI ได้แก่ completeness, consistency, timeliness และ accuracy</li></ul>
+                </div>
+                <div>
+                  <h3>Common exam traps</h3>
+                  <ul><li>อย่าตอบว่า AI ต้องแม่นยำ 100% หรือแทนที่คนทั้งหมด</li><li>Governance ไม่ใช่แค่ฝ่าย IT แต่รวม outcome owner, legal, impacted users และผู้รับผิดชอบการตัดสินใจ</li></ul>
+                </div>
+                <div>
+                  <h3>Suggested study activity</h3>
+                  <p>เขียน PRD-lite 1 หน้าให้ระบบ AI triage: ระบุ goal, non-goals, input, output, stakeholder และ risk หลัก</p>
+                </div>
+              </div>
+              <div class="deep-detail">
+                <div class="detail-wide">
+                  <h3>Mental model</h3>
+                  <p>Think like an AI product owner: business problem -&gt; affected people -&gt; decision to improve -&gt; data available now -&gt; acceptable risk -&gt; human oversight when AI is uncertain.</p>
+                </div>
+                <div>
+                  <h3>Must know details</h3>
+                  <ul><li>PRD-lite should define user problem, success metric, input/output, non-goals, constraints, and outcome owner.</li><li>Data Quality exam cues often map to completeness, consistency, timeliness, and accuracy.</li><li>Human-in-the-loop means defining when humans review, confirm, or override AI, especially for high-impact or low-confidence cases.</li><li>Appropriate trust means users understand both AI capability and uncertainty, so they neither over-trust nor ignore the system.</li></ul>
+                </div>
+                <div>
+                  <h3>Exam patterns</h3>
+                  <ul><li>If asked what AI means in digital business, prefer workflow/decision improvement over replacing all workers.</li><li>If asked about impacted stakeholders, choose the group affected by the decision, not just the direct system user.</li><li>If asked about governance, outcome owner is responsible for results, not merely code or infrastructure.</li></ul>
+                </div>
+                <div class="detail-wide">
+                  <h3>Mini review prompts</h3>
+                  <ul><li>Who is harmed first if the AI decision is wrong?</li><li>Which data quality dimension is weakest in the scenario?</li><li>Where should the system ask for human confirmation?</li></ul>
+                </div>
+              </div>
+              <div class="practice-focus">
+                <h3>Practice focus</h3>
+                <p>กลับไปฝึกใน quiz โดยเน้นข้อ: Q2, Q3, Q6, Q8, Q18, Q23, Q31</p>
+                <ol class="practice-list">
+            <li>
+              <span class="qno">Q2</span>
+              <span>Data Quality 4 เรื่องที่มักเป็นปัญหาและพังบ่อยที่สุดในโปรเจกต์ Al ประกอบด้วยอะไรบ้าง?</span>
+              <strong>เฉลย E</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q3</span>
+              <span>Al ในบริบทของ Digital Business มีความหมายที่สําคัญที่สุดอย่างไร?</span>
+              <strong>เฉลย C</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q6</span>
+              <span>ข้อมูลต้องเป็นอย่างไรถึงเหมาะที่จะนํามาใช้ในการทํา Data Science</span>
+              <strong>เฉลย C</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q8</span>
+              <span>การกําหนด Non-goals หรือ Out-of-scope ใน Al PRD-lite มีความสําคัญอย่างไร?</span>
+              <strong>เฉลย C</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q18</span>
+              <span>ตามเนื้อหาเรื่อง Data Quality หากระบบหน้าร้านออนไลน์แสดงสถานะออเตอร์อัปเดตช้ากว่าข้อมูลในแชทจริง 30 นาที กรณีนี้ถือเป็นปัญหาด้านคุณภาพข้อมูลในข้อใด?</span>
+              <strong>เฉลย D</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q23</span>
+              <span>เป้าหมายหลักของการทํา Empathize ของการออกแบบ Al Engineering คืออะไร?</span>
+              <strong>เฉลย A</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q31</span>
+              <span>ใน Stakeholder Map ของ AI Triage ใครคือกลุ่ม &#x27;Impacted&#x27; ที่ได้รับผลกระทบมากที่สุด</span>
+              <strong>เฉลย D</strong>
+            </li>
+            </ol>
+              </div>
+            </section>
+            
+            <section class="module" id="ds-workflow" data-module="ds-workflow" data-title="Data Science Workflow, Train/Test/Validation, Evaluation">
+              <div class="module-head">
+                <div>
+                  <span class="eyebrow">Module 2</span>
+                  <h2>Data Science Workflow, Train/Test/Validation, Evaluation</h2>
+                </div>
+                <div class="count-pill">89 ข้อ</div>
+              </div>
+              <div class="module-grid">
+                <div>
+                  <h3>Learning objectives</h3>
+                  <ul><li>อธิบาย workflow จากโจทย์ธุรกิจไปสู่ data, model, evaluation และ deployment decision ได้</li><li>แยกหน้าที่ train, validation และ test set ได้ถูกต้อง</li><li>อ่าน learning curve เพื่อวิเคราะห์ overfitting/underfitting และ next action ได้</li></ul>
+                </div>
+                <div>
+                  <h3>Key concepts</h3>
+                  <ul><li>Validation set ใช้เลือก model/hyperparameters ส่วน test set ใช้ประเมินครั้งสุดท้าย</li><li>Baseline first ช่วยพิสูจน์แนวคิดเร็ว ก่อนลงทุนกับโมเดลซับซ้อน</li><li>Evaluation ต้องผูกกับ business objective ไม่ใช่ดู accuracy อย่างเดียว</li></ul>
+                </div>
+                <div>
+                  <h3>Common exam traps</h3>
+                  <ul><li>อย่าสับสน validation set กับ test set</li><li>PoC ที่ accuracy ยังไม่นิ่งต้องอ่านพร้อม cost, risk และ data readiness</li></ul>
+                </div>
+                <div>
+                  <h3>Suggested study activity</h3>
+                  <p>วาด pipeline สั้น ๆ สำหรับโปรเจกต์ fraud detection แล้วกำหนด metric ที่เหมาะกับ business risk</p>
+                </div>
+              </div>
+              <div class="deep-detail">
+                <div class="detail-wide">
+                  <h3>Mental model</h3>
+                  <p>Use the workflow loop: define problem -&gt; collect/clean data -&gt; split data -&gt; build baseline -&gt; train/tune -&gt; validate -&gt; final test -&gt; decide whether to deploy or improve.</p>
+                </div>
+                <div>
+                  <h3>Must know details</h3>
+                  <ul><li>Train set learns model parameters; validation set selects model/hyperparameters; test set estimates final generalization.</li><li>Data leakage happens when future information or test/validation information influences training.</li><li>Learning curve: low train error and high validation error suggests overfitting; both high suggests underfitting or insufficient signal.</li><li>Baseline First means start with a simple rule or simple model before investing in complex modeling.</li></ul>
+                </div>
+                <div>
+                  <h3>Exam patterns</h3>
+                  <ul><li>Validation set questions usually point to hyperparameter tuning or model selection.</li><li>Test set questions usually point to final unbiased evaluation.</li><li>PoC questions should be read with accuracy, cost, risk, and data readiness together.</li></ul>
+                </div>
+                <div class="detail-wide">
+                  <h3>Mini review prompts</h3>
+                  <ul><li>Which metric matches the business risk: accuracy, precision, recall, F1, or cost?</li><li>Why might validation score look good but test score fail?</li><li>What is the simplest baseline for this problem?</li></ul>
+                </div>
+              </div>
+              <div class="practice-focus">
+                <h3>Practice focus</h3>
+                <p>กลับไปฝึกใน quiz โดยเน้นข้อ: Q5, Q12, Q15, Q17, Q19, Q25, Q28, Q35, Q37, Q38, Q39, Q41, Q42, Q43, Q44, Q46, ...</p>
+                <ol class="practice-list">
+            <li>
+              <span class="qno">Q5</span>
+              <span>กราฟต่อไปนี้เป็น Learning curve ที่ plot จาก Error เทียบกับจํานวน Training set และ Cross validation set ข้อใด คือผลสรุปที่ได้จากกราฟนี้</span>
+              <strong>เฉลย D</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q12</span>
+              <span>ข้อใดกล่าวถูกต้องเกี่ยวกับข้อมูล train และ Test?</span>
+              <strong>เฉลย B</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q15</span>
+              <span>การเลือก Degree ของ Polynomial จะขึ้นกับข้อมูล แต่หากเลือก Degree ที่สูงเกินไป ซึ่งทํางานได้ดีกับข้อมูล Train แต่ไม่ดีกับข้อมูล Test เรียกเหตุการณ์แบบบนี้ว่าอะไร?</span>
+              <strong>เฉลย C</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q17</span>
+              <span>จากตัวอย่างได้แสดงผลลัพธ์จากระบบ (System) และมนุษย์ (Reference) ให้คําตอบ ต่อไปนี้ 
+System Summary: ฉัน|ไป|เข้า|ค่าย|พัฒนา| นวัตกร . 
+Reference Summary: ฉัน|เข้า|ค่าย|นวัตกร 
+จงหาค่า ROUGE-N (F-measure) เมื่อ N=1?</span>
+              <strong>เฉลย B</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q19</span>
+              <span>ข้อใดไม่ใช่ความสําคัญของ Data Visualization</span>
+              <strong>เฉลย A</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q25</span>
+              <span>หากผลการทดสอบ PoC ของระบบ Auto-triage พบว่าความแม่นยําอยู่ที่ 70 -84% และต้นทุนดีแต่คุณภาพยังไม่นิ่ง ตามเกณฑ์ Success Criteria ควรตัดสินใจอย่างไร?</span>
+              <strong>เฉลย D</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q28</span>
+              <span>กรุณาเติมคําลงในช่องว่างในตาราง</span>
+              <strong>เฉลย A</strong>
+            </li>
+            </ol>
+              </div>
+            </section>
+            
+            <section class="module" id="ml" data-module="ml" data-title="Machine Learning: Regression, Classification, Clustering, Overfitting">
+              <div class="module-head">
+                <div>
+                  <span class="eyebrow">Module 3</span>
+                  <h2>Machine Learning: Regression, Classification, Clustering, Overfitting</h2>
+                </div>
+                <div class="count-pill">20 ข้อ</div>
+              </div>
+              <div class="module-grid">
+                <div>
+                  <h3>Learning objectives</h3>
+                  <ul><li>แยกโจทย์ supervised, unsupervised, regression และ classification ได้</li><li>เข้าใจผลของ model complexity เช่น polynomial degree, bias-variance และ overfitting</li><li>เลือกแนวคิดเบื้องต้นสำหรับ clustering และ evaluation ได้</li></ul>
+                </div>
+                <div>
+                  <h3>Key concepts</h3>
+                  <ul><li>Regression ทำนายค่าต่อเนื่อง ส่วน classification ทำนาย class/category</li><li>Polynomial degree สูงเกินไปมัก fit train ดีแต่ generalize แย่</li><li>Elbow method ใช้ช่วยเลือก K สำหรับ clustering ไม่ใช่ clustering algorithm โดยตรง</li></ul>
+                </div>
+                <div>
+                  <h3>Common exam traps</h3>
+                  <ul><li>Softmax ใช้กับ multi-class classification ไม่ได้จำกัดแค่ binary classification</li><li>Accuracy อย่างเดียวอาจหลอกได้ โดยเฉพาะข้อมูล imbalance หรือโจทย์ที่ cost ของ error ไม่เท่ากัน</li></ul>
+                </div>
+                <div>
+                  <h3>Suggested study activity</h3>
+                  <p>เปรียบเทียบ linear regression กับ polynomial regression 3 ระดับ แล้วบอกสัญญาณของ overfitting</p>
+                </div>
+              </div>
+              <div class="deep-detail">
+                <div class="detail-wide">
+                  <h3>Mental model</h3>
+                  <p>Machine Learning learns patterns from data, but the exam is mostly testing task type, model complexity, generalization, and metric interpretation.</p>
+                </div>
+                <div>
+                  <h3>Must know details</h3>
+                  <ul><li>Regression predicts continuous values; classification predicts categories/classes.</li><li>Logistic regression is used for classification even though the name contains regression.</li><li>Softmax converts logits into a probability distribution across classes whose probabilities sum to 1.</li><li>K-means needs a chosen K, scaled features, and attention to outliers; Elbow is a method for choosing K, not a clustering algorithm.</li><li>Overfitting fits training data too closely; underfitting is too simple to fit even training data well.</li></ul>
+                </div>
+                <div>
+                  <h3>Exam patterns</h3>
+                  <ul><li>If asked what is not regression, look for a category/class prediction task.</li><li>High polynomial degree usually signals overfitting/high variance.</li><li>No labels usually points to unsupervised learning such as clustering.</li></ul>
+                </div>
+                <div class="detail-wide">
+                  <h3>Mini review prompts</h3>
+                  <ul><li>Is the target variable continuous or categorical?</li><li>Is the model failing from high bias or high variance?</li><li>What changes if we add more data, regularization, or simpler features?</li></ul>
+                </div>
+              </div>
+              <div class="practice-focus">
+                <h3>Practice focus</h3>
+                <p>กลับไปฝึกใน quiz โดยเน้นข้อ: Q14, Q26, Q27, Q34, Q49, Q68, Q73, Q81, Q83, Q85, Q92, Q97, Q98, Q145, Q157, Q161, ...</p>
+                <ol class="practice-list">
+            <li>
+              <span class="qno">Q14</span>
+              <span>ความแตกต่างระหว่าง Linear regression และ Logistic regression คือข้อใด</span>
+              <strong>เฉลย A</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q26</span>
+              <span>ข้อใดเป็นเหตุผลที่ perceptron ไม่สามารถแก้ปัญหา XOR ได้?</span>
+              <strong>เฉลย D</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q27</span>
+              <span>ถ้าโมเดล regression มีการทํานายบนข้อมูลที่ใช้เทรนได้อย่างแม่นยํา แต่ทํางานบนข้อมูลทดสอบได้ไม่ดี ควรจะ แก้ไขอย่างไร</span>
+              <strong>เฉลย E</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q34</span>
+              <span>ข้อใด เป็น โจทย์แบบ Clustering</span>
+              <strong>เฉลย C</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q49</span>
+              <span>Ridge regression vs OLS: bias-variance decomposition</span>
+              <strong>เฉลย A</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q68</span>
+              <span>K-Means ที่มีประสิทธิภาพ ควรคำนึงถึงเรื่องใด</span>
+              <strong>เฉลย D</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q73</span>
+              <span>ข้อจำกัดสำคัญหลักของ K-Means</span>
+              <strong>เฉลย B</strong>
+            </li>
+            </ol>
+              </div>
+            </section>
+            
+            <section class="module" id="dl-nlp" data-module="dl-nlp" data-title="Deep Learning and NLP: BERT, Tokenization, RAG, LLM, Retrieval">
+              <div class="module-head">
+                <div>
+                  <span class="eyebrow">Module 4</span>
+                  <h2>Deep Learning and NLP: BERT, Tokenization, RAG, LLM, Retrieval</h2>
+                </div>
+                <div class="count-pill">30 ข้อ</div>
+              </div>
+              <div class="module-grid">
+                <div>
+                  <h3>Learning objectives</h3>
+                  <ul><li>อธิบาย preprocessing ภาษาไทย เช่น tokenization และ ambiguity ได้</li><li>เข้าใจภาพรวม BERT/embedding/retrieval และข้อจำกัดของ RAG</li><li>ระบุความเสี่ยงของ LLM เช่น hallucination และ retrieval ผิดเอกสารได้</li></ul>
+                </div>
+                <div>
+                  <h3>Key concepts</h3>
+                  <ul><li>Tokenization คือการตัดข้อความเป็นคำหรือ token เพื่อส่งต่อให้โมเดล</li><li>RAG คุณภาพขึ้นกับ retrieval ถ้าดึงเอกสารผิด LLM อาจตอบผิดอย่างมั่นใจ</li><li>Cross-encoder มักแม่นกว่าแต่ช้ากว่า bi-encoder ในงาน retrieval/reranking</li></ul>
+                </div>
+                <div>
+                  <h3>Common exam traps</h3>
+                  <ul><li>Hallucination คือคำตอบดูน่าเชื่อแต่ไม่จริง ไม่ใช่แค่ระบบตอบช้า</li><li>อย่าสับสน ASR, TTS, translation และ sentiment analysis เพราะ input/output คนละแบบ</li></ul>
+                </div>
+                <div>
+                  <h3>Suggested study activity</h3>
+                  <p>เลือกคำถามหนึ่งข้อที่เกี่ยวกับ RAG แล้วเขียน failure path: query -&gt; retrieval -&gt; context -&gt; answer</p>
+                </div>
+              </div>
+              <div class="deep-detail">
+                <div class="detail-wide">
+                  <h3>Mental model</h3>
+                  <p>NLP/LLM work moves from text preprocessing -&gt; representation/embedding -&gt; retrieval or model inference -&gt; generation/classification -&gt; evaluation and error analysis.</p>
+                </div>
+                <div>
+                  <h3>Must know details</h3>
+                  <ul><li>Tokenization splits text into tokens; Thai is hard because words are not always separated by spaces.</li><li>BERT learns contextual representations from large text corpora and can be fine-tuned or used for embeddings.</li><li>Bi-encoder is fast for retrieval because query and documents are encoded separately; cross-encoder is slower but often more accurate for reranking.</li><li>RAG quality depends on retrieval quality and generation quality; wrong retrieved context can make the LLM confidently wrong.</li><li>Hallucination is a plausible-looking answer that is unsupported or false.</li></ul>
+                </div>
+                <div>
+                  <h3>Exam patterns</h3>
+                  <ul><li>Thai preprocessing questions often answer Tokenization.</li><li>RAG failure questions often trace back to irrelevant retrieval results.</li><li>Cross-encoder vs bi-encoder questions are speed vs accuracy tradeoffs.</li></ul>
+                </div>
+                <div class="detail-wide">
+                  <h3>Mini review prompts</h3>
+                  <ul><li>Is this text-to-label, text-to-text, speech-to-text, or text-to-speech?</li><li>If RAG answers incorrectly, should we debug retrieval or generation first?</li><li>Does the answer have evidence in the provided context?</li></ul>
+                </div>
+              </div>
+              <div class="practice-focus">
+                <h3>Practice focus</h3>
+                <p>กลับไปฝึกใน quiz โดยเน้นข้อ: Q4, Q7, Q20, Q24, Q30, Q33, Q40, Q48, Q54, Q62, Q63, Q66, Q69, Q79, Q80, Q86, ...</p>
+                <ol class="practice-list">
+            <li>
+              <span class="qno">Q4</span>
+              <span>การเรียนรู้ครั้งที่ 1 ของ BERT คือการให้ BERT อ่านหนังสือจากคลังข้อความที่มีคุณภาพ อาทิเช่น Wikipedia หรือ จากหนังสือต่างๆ สอนโดยให้เดาคําที่หายไป และให้ทําการพิจารณาว่า 2 ประโยคใดๆในบทความนั้น เขียนต่อกัน หรือไม่</span>
+              <strong>เฉลย A</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q7</span>
+              <span>Cross Encoder มีข้อจํากัดอะไรเมื่อเทียบกับ Bi-Encoder ในการทํา Retrieval?</span>
+              <strong>เฉลย B</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q20</span>
+              <span>ข้อใดคือความแตกต่างหลักระหว่าง Sparse Retrieval และ Dense Retrieval?</span>
+              <strong>เฉลย A</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q24</span>
+              <span>จงพิจารณาภาษาดังต่อไปนี้</span>
+              <strong>เฉลย A</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q30</span>
+              <span>ประโยค &#x27;คนขับรถชนเด็กตาย&#x27; มีโครงสร้างต้นไม้หลายต้น จัดเป็นความกำกวมระดับใด</span>
+              <strong>เฉลย A</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q33</span>
+              <span>ในการสร้าง Sentiment lexicon หากไม่ต้องการให้คำมีค่า Polarity score สูงเกินกว่าที่ควร ต้องใช้สัดส่วนปรากฏคำในชุดใด</span>
+              <strong>เฉลย A</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q40</span>
+              <span>เหตุใดจึงต้องใช้ RAG แทนให้ LLM ตอบโดยตรง</span>
+              <strong>เฉลย A</strong>
+            </li>
+            </ol>
+              </div>
+            </section>
+            
+            <section class="module" id="vision" data-module="vision" data-title="Computer Vision and Image Processing">
+              <div class="module-head">
+                <div>
+                  <span class="eyebrow">Module 5</span>
+                  <h2>Computer Vision and Image Processing</h2>
+                </div>
+                <div class="count-pill">29 ข้อ</div>
+              </div>
+              <div class="module-grid">
+                <div>
+                  <h3>Learning objectives</h3>
+                  <ul><li>แยก operation พื้นฐานของ image processing เช่น filtering, histogram และ contour ได้</li><li>เลือกเครื่องมือแสดงภาพและ preprocessing ให้เหมาะกับโจทย์</li><li>เข้าใจว่า feature extraction จากภาพขึ้นกับ texture, shape และ intensity information</li></ul>
+                </div>
+                <div>
+                  <h3>Key concepts</h3>
+                  <ul><li>Median filter ใช้ลด noise โดยเฉพาะ salt-and-pepper noise</li><li>Contour ใช้หา boundary/shape ของวัตถุ จึงช่วยวัดขนาดหรือพื้นที่ได้</li><li>Spatial domain คือการประมวลผลบน pixel โดยตรง</li></ul>
+                </div>
+                <div>
+                  <h3>Common exam traps</h3>
+                  <ul><li>Histogram บอก distribution ของ intensity แต่ไม่ได้บอกขนาดวัตถุโดยตรง</li><li>cv2.imshow, PIL Image.show และ matplotlib plt.imshow ใช้แสดงภาพได้ แต่บริบทการใช้งานต่างกัน</li></ul>
+                </div>
+                <div>
+                  <h3>Suggested study activity</h3>
+                  <p>ทำตาราง 3 คอลัมน์: operation, ใช้ทำอะไร, ตัวอย่างโจทย์สอบที่น่าจะถาม</p>
+                </div>
+              </div>
+              <div class="deep-detail">
+                <div class="detail-wide">
+                  <h3>Mental model</h3>
+                  <p>Computer Vision questions usually ask what each image operation is for: denoise, enhance contrast, find boundaries, extract texture/shape, or display an image.</p>
+                </div>
+                <div>
+                  <h3>Must know details</h3>
+                  <ul><li>Spatial domain processing operates directly on pixels.</li><li>Median filter replaces a pixel with the median of its neighborhood and is strong for salt-and-pepper noise.</li><li>Gaussian blur smooths images and reduces high-frequency noise but may blur edges.</li><li>Histogram describes intensity/color distribution and supports contrast analysis or equalization.</li><li>Contour detects object boundaries and helps measure area, perimeter, and shape.</li></ul>
+                </div>
+                <div>
+                  <h3>Exam patterns</h3>
+                  <ul><li>Object size or boundary questions often point to Contour.</li><li>Noise reduction with salt-and-pepper often points to Median filter.</li><li>Image display can be cv2.imshow, PIL Image.show, or plt.imshow depending on context.</li></ul>
+                </div>
+                <div class="detail-wide">
+                  <h3>Mini review prompts</h3>
+                  <ul><li>Does the task need denoising, contrast adjustment, boundary detection, or classification?</li><li>Is the useful information intensity, texture, or shape?</li><li>Will this operation remove important edges or details?</li></ul>
+                </div>
+              </div>
+              <div class="practice-focus">
+                <h3>Practice focus</h3>
+                <p>กลับไปฝึกใน quiz โดยเน้นข้อ: Q32, Q45, Q47, Q53, Q64, Q70, Q91, Q116, Q117, Q118, Q119, Q120, Q121, Q126, Q129, Q137, ...</p>
+                <ol class="practice-list">
+            <li>
+              <span class="qno">Q32</span>
+              <span>เราใช้ Median filter เพื่อทำอะไร</span>
+              <strong>เฉลย B</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q45</span>
+              <span>ในการทำให้ Fully-connected layer ประมวลผลกับรูปภาพได้ต้องใช้เทคนิคใด</span>
+              <strong>เฉลย B</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q47</span>
+              <span>cv2.imread + plt.imshow แสดงภาพสี BGR→RGB จะเห็นผลลัพธ์ใด</span>
+              <strong>เฉลย C</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q53</span>
+              <span>กระบวนการใดแปลง Grayscale เป็น Binary ได้</span>
+              <strong>เฉลย D</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q64</span>
+              <span>numpy rand(1280, 720, 3) ขนาดและประเภทข้อมูล</span>
+              <strong>เฉลย B</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q70</span>
+              <span>ข้อใดไม่เป็นความจริงเกี่ยวกับภาพดิจิทัล</span>
+              <strong>เฉลย D</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q91</span>
+              <span>กระบวนการประมวลผลภาพที่ใช้คำนวณ &#x27;ขนาดมิติหรือเส้นรอบรูปของวัตถุ&#x27;</span>
+              <strong>เฉลย C</strong>
+            </li>
+            </ol>
+              </div>
+            </section>
+            
+            <section class="module" id="python-tools" data-module="python-tools" data-title="Python, Colab, Kaggle, GitHub/Version Control">
+              <div class="module-head">
+                <div>
+                  <span class="eyebrow">Module 6</span>
+                  <h2>Python, Colab, Kaggle, GitHub/Version Control</h2>
+                </div>
+                <div class="count-pill">17 ข้อ</div>
+              </div>
+              <div class="module-grid">
+                <div>
+                  <h3>Learning objectives</h3>
+                  <ul><li>เข้าใจบทบาทของ Python ecosystem ใน data science workflow</li><li>ใช้แนวคิด version control กับ notebook และ experiment tracking ได้</li><li>รู้ข้อจำกัดของ session storage, Kaggle/Colab runtime และการตั้งค่า credential</li></ul>
+                </div>
+                <div>
+                  <h3>Key concepts</h3>
+                  <ul><li>GitHub/version control ช่วยเก็บ history, branch, rollback และทำงานร่วมกัน</li><li>Pandas เด่นเรื่อง data manipulation/EDA ไม่ใช่ library สำหรับสร้าง ML model โดยตรง</li><li>Colab/Kaggle runtime เป็น environment ชั่วคราว ต้องระวัง output/session storage หาย</li></ul>
+                </div>
+                <div>
+                  <h3>Common exam traps</h3>
+                  <ul><li>Notebook autosave ไม่เท่ากับ version control</li><li>คำสั่ง permission เช่น chmod 600 ใช้ลดสิทธิ์การอ่าน credential file ไม่ใช่รันโมเดล</li></ul>
+                </div>
+                <div>
+                  <h3>Suggested study activity</h3>
+                  <p>สร้าง checklist ก่อนเริ่ม notebook: data path, credential, runtime, version, output saving</p>
+                </div>
+              </div>
+              <div class="deep-detail">
+                <div class="detail-wide">
+                  <h3>Mental model</h3>
+                  <p>Python, Colab, Kaggle, and GitHub are the working environment for AI experiments: code, data, credentials, runtime, versioning, and reproducibility.</p>
+                </div>
+                <div>
+                  <h3>Must know details</h3>
+                  <ul><li>Pandas is for tabular data manipulation and EDA, not the main library for training ML models.</li><li>Version control tracks history, supports rollback, branching, and collaboration; notebook autosave is not version control.</li><li>Colab/Kaggle runtimes are temporary; session storage and outputs can disappear unless saved/committed properly.</li><li>chmod 600 kaggle.json restricts credential-file permissions.</li><li>Python basics often appear through string multiplication, set add/remove/union, and if/elif block behavior.</li></ul>
+                </div>
+                <div>
+                  <h3>Exam patterns</h3>
+                  <ul><li>GitHub in Colab questions usually emphasize maintaining versions and rollback.</li><li>Pandas trick questions often ask what Pandas is not: it is not primarily an ML model builder.</li><li>Session storage questions should not assume data is permanent.</li></ul>
+                </div>
+                <div class="detail-wide">
+                  <h3>Mini review prompts</h3>
+                  <ul><li>Is this file stored persistently or only in the current runtime?</li><li>Can this notebook change be rolled back?</li><li>What type is each Python expression operating on?</li></ul>
+                </div>
+              </div>
+              <div class="practice-focus">
+                <h3>Practice focus</h3>
+                <p>กลับไปฝึกใน quiz โดยเน้นข้อ: Q1, Q11, Q13, Q16, Q21, Q55, Q58, Q65, Q71, Q77, Q82, Q96, Q135, Q140, Q150, Q173, ...</p>
+                <ol class="practice-list">
+            <li>
+              <span class="qno">Q1</span>
+              <span>ข้อใดต่อไปนี้ แสดงให้เห็นถึงข้อดีของการใช้ Version control ของ GitHub ใน Google Colab ได้ดีที่สุด?</span>
+              <strong>เฉลย A</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q11</span>
+              <span>ข้อใดไม่ใช่หลักการของการแสดงข้อมูลอย่างมีประสิทธิภาพ (Principles for Effective Graphical Display)</span>
+              <strong>เฉลย A</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q13</span>
+              <span>Library ใด ถูกนํามาใช้เพื่อประโยชน์ในการแสดงผล (Visualization) เช่น วาดกราฟ Elbow</span>
+              <strong>เฉลย A</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q16</span>
+              <span>ข้อใดคือตัวอย่างการใช้ Comment ใน Python</span>
+              <strong>เฉลย D</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q21</span>
+              <span>ข้อใดต่อไปนี้ อธิบายวัตถุประสงค์หลักของ Form field ใน Google Colab ได้ดีที่สุด?</span>
+              <strong>เฉลย D</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q55</span>
+              <span>ข้อมูลที่เกี่ยวข้องกับตำแหน่งที่ตั้งบนพื้นโลก</span>
+              <strong>เฉลย A</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q58</span>
+              <span>ฟังก์ชันหลัก 4 ประการของ NIST AI RMF ประกอบด้วยอะไรบ้าง</span>
+              <strong>เฉลย D</strong>
+            </li>
+            </ol>
+              </div>
+            </section>
+            
+            <section class="module" id="stats" data-module="stats" data-title="Statistics, Probability, Linear Algebra, Graphical Display">
+              <div class="module-head">
+                <div>
+                  <span class="eyebrow">Module 7</span>
+                  <h2>Statistics, Probability, Linear Algebra, Graphical Display</h2>
+                </div>
+                <div class="count-pill">11 ข้อ</div>
+              </div>
+              <div class="module-grid">
+                <div>
+                  <h3>Learning objectives</h3>
+                  <ul><li>คำนวณและตีความ residual, probability และสถิติพื้นฐานในโจทย์ data science ได้</li><li>เข้าใจแนวคิด hypothesis/estimation statistics และ causal inference เบื้องต้น</li><li>เลือก visual display ให้เหมาะกับชนิดข้อมูลและคำถามที่ต้องตอบ</li></ul>
+                </div>
+                <div>
+                  <h3>Key concepts</h3>
+                  <ul><li>Residual = actual value - predicted value</li><li>Estimation statistics เน้น effect size/uncertainty มากกว่า yes/no แบบ hypothesis test</li><li>Eigenvalues ของ matrix เดิมไม่เปลี่ยนเมื่อ transpose</li></ul>
+                </div>
+                <div>
+                  <h3>Common exam traps</h3>
+                  <ul><li>อย่าสลับเครื่องหมาย residual</li><li>กราฟที่ดีต้องสื่อ comparison/pattern ชัด ไม่ใช่แค่สวย</li></ul>
+                </div>
+                <div>
+                  <h3>Suggested study activity</h3>
+                  <p>เลือกโจทย์คำนวณ 3 ข้อ แล้วเขียนสูตรก่อนแทนค่าเสมอ</p>
+                </div>
+              </div>
+              <div class="deep-detail">
+                <div class="detail-wide">
+                  <h3>Mental model</h3>
+                  <p>Statistics questions test both calculation and interpretation: formula, sign, uncertainty, causality, and whether a graph answers the question.</p>
+                </div>
+                <div>
+                  <h3>Must know details</h3>
+                  <ul><li>Residual = actual value - predicted value; if actual is larger than prediction, residual is positive.</li><li>Estimation statistics focuses on effect size and uncertainty, not just reject/not reject.</li><li>Causal inference separates association, intervention/causation, and counterfactual reasoning.</li><li>Eigenvalues of a matrix do not change after transpose; eigenvectors cannot be zero vectors.</li><li>Good graphical display should support comparison, pattern detection, or distribution reading clearly.</li></ul>
+                </div>
+                <div>
+                  <h3>Exam patterns</h3>
+                  <ul><li>Residual questions require y - y_hat, not the reverse.</li><li>Graph questions should be matched to task: trend, proportion, distribution, or comparison.</li><li>Estimation vs null hypothesis questions usually favor magnitude and uncertainty.</li></ul>
+                </div>
+                <div class="detail-wide">
+                  <h3>Mini review prompts</h3>
+                  <ul><li>Which value is observed and which value is predicted?</li><li>Is the question asking association or causation?</li><li>Does the graph answer the main comparison clearly?</li></ul>
+                </div>
+              </div>
+              <div class="practice-focus">
+                <h3>Practice focus</h3>
+                <p>กลับไปฝึกใน quiz โดยเน้นข้อ: Q9, Q22, Q29, Q59, Q155, Q160, Q162, Q163, Q179, Q198, Q199</p>
+                <ol class="practice-list">
+            <li>
+              <span class="qno">Q9</span>
+              <span>จากศึกษาความสัมพันธ์ระหว่างจํานวนเบียร์ที่บริโภค (x) กับปริมาณแอลกอฮอล์ในเลือด (y) ในนักศึกษาชายจํานวน 16 คน โดยใช้สมการถดถอย least squares regression โดยสมการถดถอยต่อไปนี้ได้มาจากการศึกษาครั้งนี้: y=—0.0127+0.0180 x มีผู้ชายอีกคนหนึ่งชื่อ Bobby เขามีสมการถดถอยที่เขียนบนเศษกระดาษในกระเป๋าของเขา Bobby ออกไปดื่มเบียร์ จํานวน 4 ขวด เขาคํานวณแล้วว่าปริมาณแอลกอฮอล์ในเลือดเขาอยู่ภายใต้ขีดจํากัดทางกฎหมาย (0.08) ดังนั้นเขาจึง ตัดสินใจขับรถไปที่อื่น นําเสียดายที่ Bobbyฯ ถูกดึงตัวและยอมเข้ารับการตรวจแอลกอฮอล์ในเลือดข้างถนน เขามี แอลกอฮอล์ในเลือด 0.085 และถูกจับตัวไป เห็นได้ชัดว่า Bobby ข้ามการบรรยายในห้องเกี่ยวกับ residual variation ดังนั้น residual ของ Bobby คือเท่าไหร่</span>
+              <strong>เฉลย B</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q22</span>
+              <span>ข้อใดอธิบายการใช้ประโยชน์ของ Eigenvalues way Eigenvectors ในการวิเคราะห์ข้อมูลได้ถูกต้อง?</span>
+              <strong>เฉลย D</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q29</span>
+              <span>จากตัวอย่างได้แสดงผลลัพธ์จากระบบ (System) และมนุษย์ (Reference) ให้คําตอบ ต่อไปนี้ 
+System Summary: the cat was found under the bed 
+Reference Summary: the cat was under the bed 
+จงหาค่า ROUGE-N (recall) เมื่อ N=2?</span>
+              <strong>เฉลย A</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q59</span>
+              <span>Bobby คำนวณแอลกอฮอล์ได้ 0.0593 แต่ตรวจจริงได้ 0.085 จงหาค่า residual</span>
+              <strong>เฉลย A</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q155</span>
+              <span>เหตุใดเมื่อนำ PCA ไปประยุกต์ใช้ในการรู้จำใบหน้าภายใต้สภาวะแสงที่หลากหลาย เมื่อการเลือกค่า eigenvectors ที่สอดคล้องกับค่า eigenvalue ต่ำไปใช้แล้วกลับได้ประสิทธิภาพสูง</span>
+              <strong>เฉลย B</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q160</span>
+              <span>ในการทดสอบระบบตรวจจับความผิดปกติของการจราจรทางอากาศ ผลลัพธ์จาก Confusion Matrix แสดงให้เห็นว่ามี False Alarm (False Positive) สูงมาก แต่มี Miss (False Negative) ต่ำมาก จากสถานการณ์นี้ ข้อใดเป็นการแปลความหมายและข้อเสนอแนะที่เหมาะสมที่สุด</span>
+              <strong>เฉลย D</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q162</span>
+              <span>ข้อใดอธิบายการใช้ประโยชน์ของ Eigenvalues และ Eigenvectors ในการวิเคราะห์ข้อมูลได้ถูกต้อง?</span>
+              <strong>เฉลย D</strong>
+            </li>
+            </ol>
+              </div>
+            </section>
+            
+            <section class="module" id="data-engineering" data-module="data-engineering" data-title="Data Engineering, SQL/NoSQL, Big Data, Discretization">
+              <div class="module-head">
+                <div>
+                  <span class="eyebrow">Module 8</span>
+                  <h2>Data Engineering, SQL/NoSQL, Big Data, Discretization</h2>
+                </div>
+                <div class="count-pill">6 ข้อ</div>
+              </div>
+              <div class="module-grid">
+                <div>
+                  <h3>Learning objectives</h3>
+                  <ul><li>แยก SQL/NoSQL และรูปแบบข้อมูลที่เหมาะกับแต่ละฐานข้อมูลได้</li><li>อธิบาย 3V/4V ของ Big Data และองค์ประกอบของ data application ได้</li><li>เข้าใจ discretization/binning และเหตุผลที่ต้องแปลง continuous data เป็น discrete bins</li></ul>
+                </div>
+                <div>
+                  <h3>Key concepts</h3>
+                  <ul><li>SQL เป็น relational/tabular ส่วน NoSQL รองรับ document, key-value, graph และ wide-column</li><li>Big Data มักอธิบายด้วย Volume, Velocity, Variety และบางบริบทเพิ่ม Veracity</li><li>Data discretization คือการแปลง continuous attribute เป็น discrete groups/bins</li></ul>
+                </div>
+                <div>
+                  <h3>Common exam traps</h3>
+                  <ul><li>อย่าสับสน Variety กับ Variation และ Veracity</li><li>Discretization ไม่ใช่การเพิ่มจำนวนข้อมูล แต่เป็นการจัดช่วงข้อมูล</li></ul>
+                </div>
+                <div>
+                  <h3>Suggested study activity</h3>
+                  <p>ทำ mind map ว่า data เข้า pipeline จาก source ไป storage, processing, model และ dashboard อย่างไร</p>
+                </div>
+              </div>
+              <div class="deep-detail">
+                <div class="detail-wide">
+                  <h3>Mental model</h3>
+                  <p>Data Engineering prepares data for analytics and AI: choose storage, build pipelines, transform data, preserve quality, and serve models or dashboards.</p>
+                </div>
+                <div>
+                  <h3>Must know details</h3>
+                  <ul><li>SQL is relational/tabular and schema-oriented; NoSQL supports document, key-value, graph, and wide-column styles.</li><li>Big Data 3V is Volume, Velocity, Variety; some contexts add Veracity.</li><li>Discretization converts continuous values into discrete bins or groups.</li><li>Equal-depth binning keeps record counts per bin similar; equal-width binning keeps interval width similar.</li><li>Data application/provider questions often ask how source, storage, processing, model, and UI/dashboard fit together.</li></ul>
+                </div>
+                <div>
+                  <h3>Exam patterns</h3>
+                  <ul><li>3V questions answer Volume, Velocity, Variety.</li><li>Discretization questions answer continuous -&gt; discrete.</li><li>SQL/NoSQL questions contrast relational table vs non-relational flexible stores.</li></ul>
+                </div>
+                <div class="detail-wide">
+                  <h3>Mini review prompts</h3>
+                  <ul><li>Does the data need strict schema and transaction consistency?</li><li>Is the main challenge scale, speed, variety, or trustworthiness?</li><li>Should binning be based on equal range width or equal record count?</li></ul>
+                </div>
+              </div>
+              <div class="practice-focus">
+                <h3>Practice focus</h3>
+                <p>กลับไปฝึกใน quiz โดยเน้นข้อ: Q10, Q36, Q57, Q90, Q107, Q177</p>
+                <ol class="practice-list">
+            <li>
+              <span class="qno">Q10</span>
+              <span>ข้อใดต่อไปนี้ไม่ใช่ส่วนประกอบของ Big Data Application Provider</span>
+              <strong>เฉลย B</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q36</span>
+              <span>จุดประสงค์ของ Data Discretization คืออะไร</span>
+              <strong>เฉลย A</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q57</span>
+              <span>ข้อใดไม่ใช่ส่วนประกอบของ Big Data Framework Provider</span>
+              <strong>เฉลย D</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q90</span>
+              <span>นิยาม &#x27;วิทยาศาสตร์ข้อมูล&#x27; ที่ถูกต้องที่สุด</span>
+              <strong>เฉลย D</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q107</span>
+              <span>พิจารณาแยกแอดทริบิวต์ที่ต่อเนื่องกันด้วยเทคนิค binning เพื่อให้ได้กลุ่มที่มีความลึกเท่ากัน (equal-depth bins) หมายถึงข้อใด</span>
+              <strong>เฉลย B</strong>
+            </li>
+            
+            <li>
+              <span class="qno">Q177</span>
+              <span>ข้อความต่อไปนี้ เกี่ยวข้องกับ Data Types และ Database จงเลือกคำให้เหมาะสมกับข้อความเหล่านี้</span>
+              <strong>เฉลย B</strong>
+            </li>
+            </ol>
+              </div>
+            </section>
+            
+      </div>
+    </div>
+  </main>
+  <script>
+    const modules = [{"id": "ai-business", "title": "AI in Digital Business, PRD-lite, Governance, Data Quality", "count": 7, "keywords": ["digital business", "prd", "governance", "data quality", "stakeholder", "empathize", "privacy", "pdpa", "workflow", "human-in-the-loop"]}, {"id": "ds-workflow", "title": "Data Science Workflow, Train/Test/Validation, Evaluation", "count": 89, "keywords": ["data science", "train", "test", "validation", "evaluation", "learning curve", "cross validation", "prototype", "baseline", "poc"]}, {"id": "ml", "title": "Machine Learning: Regression, Classification, Clustering, Overfitting", "count": 20, "keywords": ["regression", "classification", "clustering", "k-means", "elbow", "overfitting", "underfitting", "bias", "variance", "softmax"]}, {"id": "dl-nlp", "title": "Deep Learning and NLP: BERT, Tokenization, RAG, LLM, Retrieval", "count": 30, "keywords": ["bert", "token", "tokenization", "nlp", "rag", "llm", "retrieval", "cross encoder", "bi-encoder", "hallucination"]}, {"id": "vision", "title": "Computer Vision and Image Processing", "count": 29, "keywords": ["image", "ภาพ", "cv2", "imshow", "histogram", "contour", "median filter", "gaussian", "filter", "opening"]}, {"id": "python-tools", "title": "Python, Colab, Kaggle, GitHub/Version Control", "count": 17, "keywords": ["python", "pandas", "colab", "kaggle", "github", "version control", "notebook", "chmod", "session", "library"]}, {"id": "stats", "title": "Statistics, Probability, Linear Algebra, Graphical Display", "count": 11, "keywords": ["statistics", "probability", "residual", "median", "mean", "hypothesis", "estimation", "eigen", "matrix", "linear algebra"]}, {"id": "data-engineering", "title": "Data Engineering, SQL/NoSQL, Big Data, Discretization", "count": 6, "keywords": ["sql", "nosql", "database", "big data", "volume", "velocity", "variety", "veracity", "discretization", "binning"]}];
+    const search = document.getElementById("moduleSearch");
+    const sections = [...document.querySelectorAll(".module")];
+    const links = [...document.querySelectorAll("[data-module-link]")];
+
+    function filterModules() {
+      const term = search.value.trim().toLowerCase();
+      sections.forEach(section => {
+        const data = modules.find(item => item.id === section.dataset.module);
+        const haystack = [section.dataset.title, ...(data ? data.keywords : [])].join(" ").toLowerCase();
+        section.classList.toggle("hidden", term && !haystack.includes(term));
+      });
+      links.forEach(link => {
+        const section = document.getElementById(link.dataset.moduleLink);
+        link.style.display = section && section.classList.contains("hidden") ? "none" : "";
+      });
+    }
+
+    function setActiveLink() {
+      const visible = sections.filter(section => !section.classList.contains("hidden"));
+      let current = visible[0]?.id;
+      for (const section of visible) {
+        if (section.getBoundingClientRect().top < 140) current = section.id;
+      }
+      links.forEach(link => link.classList.toggle("active", link.dataset.moduleLink === current));
+    }
+
+    search.addEventListener("input", () => {
+      filterModules();
+      setActiveLink();
+    });
+    document.addEventListener("scroll", setActiveLink, { passive: true });
+    setActiveLink();
+  </script>
+</body>
+</html>
